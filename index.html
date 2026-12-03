@@ -1,13 +1,82 @@
 <!doctype html>
-<html lang="en">
+<html lang="es" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
+    <title>Juan Manuel Hernández Sánchez | Desarrollador de Software Full Stack</title>
+    <meta
+      name="description"
+      content="Portafolio profesional de Juan Manuel Hernández Sánchez, Ingeniero en Desarrollo y Gestión de Software. Proyectos web, móviles y multiplataforma con React, Angular, Next.js, Flutter, Django, Firebase, Docker y Jenkins."
+    />
+    <meta
+      name="keywords"
+      content="Juan Manuel Hernández Sánchez, Desarrollador Full Stack, React, Next.js, Flutter, React Native, Django, Firebase, Tlaxcala, Portafolio"
+    />
+    <meta name="author" content="Juan Manuel Hernández Sánchez" />
+    <meta name="theme-color" content="#faf8f3" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta
+      property="og:title"
+      content="Juan Manuel Hernández Sánchez | Desarrollador de Software Full Stack"
+    />
+    <meta
+      property="og:description"
+      content="Ingeniero en Desarrollo y Gestión de Software. Aplicaciones web, móviles y sistemas multiplataforma con enfoque en calidad, arquitectura y experiencia de usuario."
+    />
+    <meta property="og:url" content="https://protafolio-juanmanuel.netlify.app/" />
+    <meta property="og:image" content="https://protafolio-juanmanuel.netlify.app/og-image.svg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Juan Manuel Hernández Sánchez | Desarrollador de Software Full Stack"
+    />
+    <meta
+      name="twitter:description"
+      content="Portafolio profesional: experiencia en estadías, proyectos web, móviles y multiplataforma, y stack Full Stack."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("jm-portfolio-theme");
+          var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+          var isLight = saved === "light" || (!saved && prefersLight);
+          document.documentElement.classList.toggle("dark", !isLight);
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) {
+            themeMeta.setAttribute("content", isLight ? "#faf8f3" : "#111210");
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
+
+    <!-- Static form registration for Netlify Forms in SPA -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="subject" />
+      <textarea name="message"></textarea>
+    </form>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

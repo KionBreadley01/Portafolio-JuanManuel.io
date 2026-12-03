@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#FAF8F3" />
+  <rect x="36" y="36" width="1128" height="558" stroke="#1B1A17" stroke-opacity="0.18" stroke-width="2" />
+
+  <text x="96" y="116" fill="#6E6A61" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="3">PORTAFOLIO</text>
+  <rect x="96" y="146" width="64" height="3" fill="#B4430F" />
+
+  <text x="96" y="300" fill="#1B1A17" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" letter-spacing="-3">
+    Juan Manuel
+  </text>
+  <text x="96" y="390" fill="#1B1A17" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" letter-spacing="-3">
+    Hernández Sánchez
+  </text>
+
+  <text x="96" y="456" fill="#1B1A17" font-family="Arial, Helvetica, sans-serif" font-size="30">Desarrollador de Software Full Stack</text>
+  <text x="96" y="508" fill="#6E6A61" font-family="Arial, Helvetica, sans-serif" font-size="22">
+    React · Next.js · Angular · Flutter · Django · Firebase · Docker · Jenkins
+  </text>
+  <text x="96" y="556" fill="#6E6A61" font-family="Arial, Helvetica, sans-serif" font-size="18">github.com/KionBreadley01</text>
+</svg>
