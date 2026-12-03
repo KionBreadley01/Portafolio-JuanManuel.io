@@ -67,16 +67,23 @@ export default function Contact() {
     e.preventDefault();
     if (!validate()) return;
 
-    const isLocalhost =
-      typeof window !== "undefined" &&
-      (window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1");
+    const host = typeof window !== "undefined" ? window.location.hostname : "";
+    const isLocal =
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host === "::1" ||
+      host.startsWith("192.168.") ||
+      host.startsWith("10.");
+    const isNetlify = host === "netlify.app" || host.endsWith(".netlify.app");
 
-    if (isLocalhost) {
+    // Netlify Forms solo existe en el despliegue. En cualquier otro sitio
+    // ofrecemos el correo preparado en vez de hacer una petición que fallará.
+    if (!isNetlify) {
       setStatus({
         type: "local-info",
-        message:
-          "En entorno local no está activo el endpoint de Netlify Forms. Puedes enviar tu mensaje directamente desde tu cliente de correo o tras desplegar en Netlify.",
+        message: isLocal
+          ? "En local Netlify Forms no está activo. Tu mensaje está listo para abrirse en tu cliente de correo."
+          : "Este formulario solo se procesa en el despliegue de Netlify. Tu mensaje está listo para abrirse en tu cliente de correo.",
       });
       return;
     }
@@ -110,11 +117,12 @@ export default function Contact() {
         message: "",
         "bot-field": "",
       });
-    } catch {
+    } catch (error) {
+      console.error("Error al enviar el formulario de Netlify:", error);
       setStatus({
         type: "error",
         message:
-          "No se pudo procesar el envío en este momento. Usa el enlace directo de correo para asegurarte de que llegue.",
+          "No se pudo enviar a través de Netlify. Abre el mensaje en tu cliente de correo para asegurarte de que llegue.",
       });
     } finally {
       setSubmitting(false);
