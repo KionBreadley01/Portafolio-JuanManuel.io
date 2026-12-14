@@ -40,7 +40,7 @@ export const projects = [
       "Geolocalización",
       "Desarrollo móvil multiplataforma",
     ],
-    demoUrl: null,
+    demoUrl: "https://speedy-go-git-main-juans-projects-fbecb418.vercel.app/",
     downloadUrl: null,
     repoUrl: null,
     image: null,
