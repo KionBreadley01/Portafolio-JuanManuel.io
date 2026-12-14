@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Download, ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
-import ProjectPreview from "../components/ProjectPreview";
 import { projects } from "../data/projects";
 import NotFoundPage from "./NotFoundPage";
 
@@ -33,9 +32,7 @@ export default function ProjectDetailPage() {
         </Link>
 
         <article className="mt-10">
-          <ProjectPreview project={project} size="modal" />
-
-          <div className="pt-9">
+          <div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
               <span>{project.primaryCategory}</span>
               <span>{project.context}</span>
@@ -87,8 +84,7 @@ export default function ProjectDetailPage() {
                 {project.downloadUrl && (
                   <a
                     href={project.downloadUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                    download
                     className="btn-solid"
                   >
                     <Download className="h-4 w-4" />

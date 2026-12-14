@@ -5,12 +5,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   Download,
-  Expand,
   ExternalLink,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import Reveal from "./Reveal";
-import ProjectModal from "./ProjectModal";
 import ProjectPreview from "./ProjectPreview";
 import { projectCategories, projects } from "../data/projects";
 import { profile } from "../data/profile";
@@ -18,7 +16,6 @@ import { profile } from "../data/profile";
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState("Todos");
   const [spotlightSlug, setSpotlightSlug] = useState(projects[0]?.slug ?? null);
-  const [modalProject, setModalProject] = useState(null);
 
   const filteredProjects = useMemo(() => {
     if (selectedCategory === "Todos") return projects;
@@ -61,7 +58,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="proyectos" className="border-b border-line py-24 sm:py-32">
+    <section id="proyectos" className="border-b border-line py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -188,23 +185,29 @@ export default function Projects() {
 
                     {/* Vista expandida inline para móvil / tablet (< lg) */}
                     {isActive && (
-                      <div className="pb-7 pt-2 lg:hidden">
-                        <ProjectPreview project={project} indexLabel={numberLabel} />
-                        <p className="mt-5 text-base leading-relaxed text-muted">
+                      <div className="pb-6 pt-1 lg:hidden">
+                        <p className="text-sm leading-7 text-muted">
                           {project.shortDescription}
                         </p>
-                        <p className="mt-4 text-xs leading-6 text-muted">
-                          {project.technologies.join(" · ")}
-                        </p>
+
+                        <ul className="mt-4 flex flex-wrap gap-2">
+                          {project.technologies.map((tech) => (
+                            <li
+                              key={tech}
+                              className="rounded-full border border-line px-2.5 py-1 text-xs text-muted"
+                            >
+                              {tech}
+                            </li>
+                          ))}
+                        </ul>
+
                         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-                          <button
-                            type="button"
-                            onClick={() => setModalProject(project)}
-                            className="inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent"
+                          <Link
+                            to={`/proyectos/${project.slug}`}
+                            className="text-link text-sm"
                           >
-                            <Expand className="h-4 w-4" />
-                            Ampliar detalle
-                          </button>
+                            Ver ficha completa
+                          </Link>
                           {project.demoUrl && (
                             <a
                               href={project.demoUrl}
@@ -219,8 +222,7 @@ export default function Projects() {
                           {project.downloadUrl && (
                             <a
                               href={project.downloadUrl}
-                              target="_blank"
-                              rel="noreferrer"
+                              download
                               className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
                             >
                               <Download className="h-3.5 w-3.5" />
@@ -328,15 +330,6 @@ export default function Projects() {
                   </p>
 
                   <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <button
-                      type="button"
-                      onClick={() => setModalProject(spotlightProject)}
-                      className="btn-solid"
-                    >
-                      <Expand className="h-4 w-4" />
-                      Ver detalle
-                    </button>
-
                     <Link
                       to={`/proyectos/${spotlightProject.slug}`}
                       className="text-link text-sm"
@@ -359,8 +352,7 @@ export default function Projects() {
                     {spotlightProject.downloadUrl && (
                       <a
                         href={spotlightProject.downloadUrl}
-                        target="_blank"
-                        rel="noreferrer"
+                        download
                         className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-opacity hover:opacity-80"
                       >
                         <Download className="h-3.5 w-3.5" />
@@ -386,11 +378,6 @@ export default function Projects() {
           )}
         </div>
       </div>
-
-      <ProjectModal
-        project={modalProject}
-        onClose={() => setModalProject(null)}
-      />
     </section>
   );
 }

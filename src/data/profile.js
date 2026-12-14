@@ -20,8 +20,9 @@ export const profile = {
     highlights: [
       {
         label: "Formación académica",
-        value: "Ingeniero en Desarrollo y Gestión de Software",
-        detail: "Titulado · Universidad Tecnológica de Tlaxcala",
+        value: "Universidad Tecnológica de Tlaxcala",
+        detail:
+          "TSU en Tecnologías de la Información, área Desarrollo de Software Multiplataforma\n(Sep 2022 – Ago 2024)\nIngeniería en Desarrollo y Gestión de Software\n(Sep 2024 – Abr 2026)",
       },
       {
         label: "Enfoque técnico",

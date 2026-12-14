@@ -96,8 +96,7 @@ export default function ProjectModal({ project, onClose }) {
               {project.downloadUrl && (
                 <a
                   href={project.downloadUrl}
-                  target="_blank"
-                  rel="noreferrer"
+                  download
                   className="btn-solid"
                 >
                   <Download className="h-4 w-4" />

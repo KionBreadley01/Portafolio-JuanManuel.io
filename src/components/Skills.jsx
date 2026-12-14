@@ -3,7 +3,7 @@ import { skillCategories, softCompetencies } from "../data/skills";
 
 export default function Skills() {
   return (
-    <section id="habilidades" className="border-b border-line py-24 sm:py-32">
+    <section id="habilidades" className="border-b border-line py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl">
