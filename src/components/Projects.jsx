@@ -58,7 +58,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="proyectos" className="border-b border-line py-24 sm:py-32">
+    <section id="proyectos" className="border-b border-line py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -185,15 +185,29 @@ export default function Projects() {
 
                     {/* Vista expandida inline para móvil / tablet (< lg) */}
                     {isActive && (
-                      <div className="pb-7 pt-2 lg:hidden">
-                        <ProjectPreview project={project} indexLabel={numberLabel} />
-                        <p className="mt-5 text-base leading-relaxed text-muted">
+                      <div className="pb-6 pt-1 lg:hidden">
+                        <p className="text-sm leading-7 text-muted">
                           {project.shortDescription}
                         </p>
-                        <p className="mt-4 text-xs leading-6 text-muted">
-                          {project.technologies.join(" · ")}
-                        </p>
+
+                        <ul className="mt-4 flex flex-wrap gap-2">
+                          {project.technologies.map((tech) => (
+                            <li
+                              key={tech}
+                              className="rounded-full border border-line px-2.5 py-1 text-xs text-muted"
+                            >
+                              {tech}
+                            </li>
+                          ))}
+                        </ul>
+
                         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                          <Link
+                            to={`/proyectos/${project.slug}`}
+                            className="text-link text-sm"
+                          >
+                            Ver ficha completa
+                          </Link>
                           {project.demoUrl && (
                             <a
                               href={project.demoUrl}

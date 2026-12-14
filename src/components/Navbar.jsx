@@ -26,9 +26,22 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
   }, [location.pathname]);
 
   const handleNavClick = (sectionId) => {
+    const wasMenuOpen = mobileOpen;
     setMobileOpen(false);
     if (isHome) {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+      // En móvil el menú desplegable ocupa altura en el flujo; si se cierra
+      // después de desplazarse, el destino queda desfasado. Esperamos a que
+      // el menú se cierre antes de calcular la posición.
+      const scroll = () =>
+        document.getElementById(sectionId)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      if (wasMenuOpen) {
+        setTimeout(scroll, 60);
+      } else {
+        scroll();
+      }
       return;
     }
     navigate(`/#${sectionId}`);
@@ -50,22 +63,9 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
         <button
           type="button"
           onClick={() => handleNavClick("inicio")}
-          className="inline-flex items-baseline gap-2.5 text-left"
+          className={`text-sm font-medium ${isDark ? "text-ink" : "text-white"}`}
         >
-          <span
-            className={`font-display text-2xl font-semibold leading-none ${
-              isDark ? "text-ink" : "text-white"
-            }`}
-          >
-            {profile.initials}.
-          </span>
-          <span
-            className={`hidden text-sm font-medium sm:inline ${
-              isDark ? "text-ink" : "text-white"
-            }`}
-          >
-            {profile.shortName}
-          </span>
+          {profile.shortName}
         </button>
 
         <nav aria-label="Navegación principal" className="hidden md:block">
@@ -125,7 +125,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-md transition-colors ${actionStyle}`}
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-md transition-colors md:hidden ${actionStyle}`}
           >
             {mobileOpen ? (
               <X className="h-[18px] w-[18px]" />
@@ -139,7 +139,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
       {mobileOpen && (
         <div
           id="mobile-nav-menu"
-          className="border-t border-line bg-paper px-4 py-3 md:hidden"
+          className="absolute inset-x-0 top-full border-t border-line bg-paper px-4 py-3 shadow-sm md:hidden"
         >
           <nav aria-label="Navegación móvil">
             <ul>

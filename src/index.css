@@ -60,6 +60,7 @@
     font-size: 1.1875rem;
     line-height: 1.75;
     overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
   }
 
   ::selection {
@@ -67,7 +68,8 @@
     color: var(--ink);
   }
 
-  section[id] {
+  section[id],
+  #sobre-mi {
     scroll-margin-top: 5.5rem;
   }
 
